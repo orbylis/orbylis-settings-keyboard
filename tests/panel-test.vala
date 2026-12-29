@@ -196,7 +196,7 @@ private static void only_shortcuts_that_exist_are_listed () {
 
 private static void conflicts_name_who_has_the_keys () {
     string name, group;
-    var conflicts = (GLib.Settings) new GLib.Settings ("io.elementary.settings-daemon.applications");
+    var conflicts = (GLib.Settings) new GLib.Settings ("org.orbylis.settings-daemon.applications");
     conflicts.set_value ("application-shortcuts", new Variant.parsed ("[(1, 'my-command', @a{sv} {}, ['<Super>m'])]"));
 
     assert_true (Keyboard.Shortcuts.ConflictsManager.shortcut_conflicts (
@@ -373,8 +373,8 @@ private static void layouts_can_be_reordered_and_removed () {
 
 private static void layout_options_write_xkb_options () {
     var sources = new GLib.Settings ("org.gnome.desktop.input-sources");
-    var behavior = new GLib.Settings ("io.elementary.desktop.wm.behavior");
-    behavior.set_string ("overlay-action", "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher");
+    var behavior = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
+    behavior.set_string ("overlay-action", "org.orbylis.panel --toggle-indicator=app-launcher");
     var page = new Keyboard.LayoutPage.Page ();
 
     var combos = all (page, typeof (Gtk.ComboBoxText));
@@ -445,7 +445,7 @@ private static void shortcut_rows_disable_reset_and_capture () {
 }
 
 private static void custom_shortcuts_are_listed_and_removed () {
-    var settings = new GLib.Settings ("io.elementary.settings-daemon.applications");
+    var settings = new GLib.Settings ("org.orbylis.settings-daemon.applications");
     settings.set_value ("application-shortcuts", new Variant.parsed (
         "[(1, 'run-backup', @a{sv} {}, ['<Super>u']), (0, 'org.example.Editor.desktop', @a{sv} {}, @as [])]"
     ));
@@ -476,14 +476,14 @@ private static string fake_log () {
     return contents;
 }
 
-// systemctl and oculus-myna-models, writing down what they were asked, slowly while ~/slow exists
+// systemctl and orbylis-myna-models, writing down what they were asked, slowly while ~/slow exists
 private static void install_fake_programs () {
     var bin = Environment.get_variable ("HOME") + "/bin";
     DirUtils.create_with_parents (bin, 0755);
     string[,] programs = {
         { "systemctl", "#!/bin/sh\necho \"systemctl $*\" >> \"$HOME/calls\"\n[ \"$2\" = is-enabled ] && echo disabled\n" +
             "[ -f \"$HOME/slow\" ] && sleep 0.5\nexit 0\n" },
-        { "oculus-myna-models", "#!/bin/sh\necho \"models $*\" >> \"$HOME/calls\"\n" +
+        { "orbylis-myna-models", "#!/bin/sh\necho \"models $*\" >> \"$HOME/calls\"\n" +
             "if [ \"$1\" = status ]; then [ -f \"$HOME/models\" ] && echo '{\"complete\": true}' || echo '{\"complete\": false}'; exit 0; fi\n" +
             "if [ \"$2\" = --metered-ok ]; then [ -f \"$HOME/slow\" ] && sleep 0.5; touch \"$HOME/models\"; echo '{\"fraction\": 1.0}'; exit 0; fi\n" +
             "echo '{\"metered\": true, \"megabytes\": 512}'; exit 1\n" }
@@ -574,7 +574,7 @@ private static void dictation_follows_a_switch_moved_while_busy () {
 // The stand-in schemas the cases change
 private const string[] CHANGED_SCHEMAS = {
     "org.gnome.desktop.input-sources", "org.freedesktop.ibus.general", "org.gnome.desktop.wm.keybindings",
-    "io.elementary.desktop.wm.behavior", "io.elementary.settings-daemon.applications",
+    "org.orbylis.desktop.wm.behavior", "org.orbylis.settings-daemon.applications",
     "org.gnome.desktop.a11y.keyboard", "org.gnome.desktop.peripherals.keyboard"
 };
 

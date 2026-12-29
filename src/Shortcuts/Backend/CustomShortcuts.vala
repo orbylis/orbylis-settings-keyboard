@@ -16,6 +16,6 @@ namespace Keyboard.Shortcuts.CustomShortcuts {
         string[] keybindings;
     }
 
-    public const string SETTINGS_SCHEMA = "io.elementary.settings-daemon.applications";
+    public const string SETTINGS_SCHEMA = "org.orbylis.settings-daemon.applications";
     public const string APPLICATION_SHORTCUTS = "application-shortcuts";
 }

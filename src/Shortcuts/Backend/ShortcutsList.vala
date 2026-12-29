@@ -65,7 +65,7 @@ namespace Keyboard.Shortcuts {
             list_store = new GLib.ListStore (typeof (Keyboard.Shortcuts.Action));
 
             windows_group = Group ();
-            windows_group.icon_name = "com.oculusdesktop.settings.keyboard.windows";
+            windows_group.icon_name = "org.orbylis.settings.keyboard.windows";
             windows_group.label = _("Windows");
             add_action (SectionID.WINDOWS, Schema.WM, _("Close"), "close");
             add_action (SectionID.WINDOWS, Schema.WM, _("Lower"), "lower");
@@ -117,7 +117,7 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch right"), "switch-to-workspace-right");
             add_action (SectionID.WORKSPACES, Schema.GALA, _("Switch to first"), "switch-to-workspace-first");
             var source = SettingsSchemaSource.get_default ();
-            var gala = source != null ? source.lookup ("io.elementary.desktop.wm.keybindings", true) : null;
+            var gala = source != null ? source.lookup ("org.orbylis.desktop.wm.keybindings", true) : null;
             add_action (SectionID.WORKSPACES, Schema.GALA, _("Switch to new"), new_workspace_key (gala));
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch to workspace 1"), "switch-to-workspace-1");
             add_action (SectionID.WORKSPACES, Schema.WM, _("Switch to workspace 2"), "switch-to-workspace-2");
@@ -153,7 +153,7 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.SCREENSHOTS, Schema.GALA, _("Copy an area to clipboard"), "area-screenshot-clip");
 
             launchers_group = Group ();
-            launchers_group.icon_name = "com.oculusdesktop.settings.keyboard.applications";
+            launchers_group.icon_name = "org.orbylis.settings.keyboard.applications";
             launchers_group.label = _("Applications");
             add_action (SectionID.APPS, Schema.MEDIA, _("Email"), "email");
             add_action (SectionID.APPS, Schema.MEDIA, _("Home Folder"), "home");
@@ -161,8 +161,8 @@ namespace Keyboard.Shortcuts {
             add_action (SectionID.APPS, Schema.GALA, _("Terminal"), "terminal");
             // AI is one per-user switch (Settings, AI): with it off the agent shortcut is not listed at all
             var ai_schemas = SettingsSchemaSource.get_default ();
-            if (ai_schemas == null || ai_schemas.lookup ("com.oculusdesktop.ai", true) == null
-                || new GLib.Settings ("com.oculusdesktop.ai").get_boolean ("enabled")) {
+            if (ai_schemas == null || ai_schemas.lookup ("org.orbylis.ai", true) == null
+                || new GLib.Settings ("org.orbylis.ai").get_boolean ("enabled")) {
                 add_action (SectionID.APPS, Schema.GALA, _("AI Agent"), "ai-agent");
             }
             add_action (SectionID.APPS, Schema.MEDIA, _("Internet Browser"), "www");

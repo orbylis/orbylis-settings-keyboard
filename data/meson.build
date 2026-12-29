@@ -1,6 +1,6 @@
 i18n.merge_file(
     input: 'keyboard.metainfo.xml.in',
-    output: 'com.oculusdesktop.settings.keyboard.metainfo.xml',
+    output: 'org.orbylis.settings.keyboard.metainfo.xml',
     po_dir: meson.source_root() / 'po' / 'extra',
     type: 'xml',
     install: true,
@@ -10,5 +10,5 @@ i18n.merge_file(
 install_data(
     'keyboard.gschema.xml',
     install_dir: datadir / 'glib-2.0' / 'schemas',
-    rename: 'com.oculusdesktop.settings.keyboard.gschema.xml'
+    rename: 'org.orbylis.settings.keyboard.gschema.xml'
 )

@@ -36,7 +36,7 @@ public class Keyboard.Plug : Switchboard.Plug {
         settings.set ("input/keyboard/shortcuts/custom", "Custom Shortcuts");
         settings.set ("input/keyboard/dictation", "Dictation");
         Object (category: Category.HARDWARE,
-                code_name: "com.oculusdesktop.settings.keyboard",
+                code_name: "org.orbylis.settings.keyboard",
                 display_name: _("Keyboard"),
                 description: _("Configure keyboard behavior, layouts, and shortcuts"),
                 icon: "preferences-desktop-keyboard",
@@ -49,7 +49,7 @@ public class Keyboard.Plug : Switchboard.Plug {
 
     public override Gtk.Widget get_widget () {
         if (view == null) {
-            Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).add_resource_path ("/com/oculusdesktop/settings/keyboard");
+            Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).add_resource_path ("/org/orbylis/settings/keyboard");
 
             view = new Marble.SettingsView.for_navigation () {
                 searchable = false

@@ -71,7 +71,7 @@ plug_deps = [
     dependency('json-glib-1.0'),
     posix_dep,
     ibus_dep,
-    dependency('oculusdevices-1'),
+    dependency('orbylisdevices-1'),
     switchboard_dep
 ]
 

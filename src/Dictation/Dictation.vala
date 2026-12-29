@@ -1,12 +1,12 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /**
  * Dictation (Myna): speak, and the text is typed into the focused app. Speech is recognised on this computer.
  *
- * Turning it on downloads the speech models (oculus-myna-models) and then enables the Myna user services; turning it
+ * Turning it on downloads the speech models (orbylis-myna-models) and then enables the Myna user services; turning it
  * off disables them. The page only exists when the Myna client is installed.
  */
 public class Keyboard.Dictation.Page : Gtk.Box {
@@ -42,7 +42,7 @@ public class Keyboard.Dictation.Page : Gtk.Box {
     public static bool available () {
         var source = GLib.SettingsSchemaSource.get_default ();
         return source != null && source.lookup (SCHEMA, true) != null
-            && Environment.find_program_in_path ("oculus-myna-models") != null;
+            && Environment.find_program_in_path ("orbylis-myna-models") != null;
     }
 
     construct {
@@ -261,7 +261,7 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         show_status (_("Checking the speech models…"));
         var started = false;
         try {
-            var status = Json.from_string (yield run ({ "oculus-myna-models", "status" })).get_object ();
+            var status = Json.from_string (yield run ({ "orbylis-myna-models", "status" })).get_object ();
             if (!status.get_boolean_member ("complete")) {
                 yield download_models ();
             }
@@ -302,7 +302,7 @@ public class Keyboard.Dictation.Page : Gtk.Box {
         progress.fraction = 0;
         progress.visible = true;
 
-        var args = new string[] { "oculus-myna-models", "install" };
+        var args = new string[] { "orbylis-myna-models", "install" };
         if (allow_metered) {
             args += "--metered-ok";
         }
@@ -324,7 +324,7 @@ public class Keyboard.Dictation.Page : Gtk.Box {
                     failure = object.get_string_member ("error");
                 }
             } catch (Error e) {
-                debug ("Unreadable line from oculus-myna-models: %s", line);
+                debug ("Unreadable line from orbylis-myna-models: %s", line);
             }
         }
         yield process.wait_async ();

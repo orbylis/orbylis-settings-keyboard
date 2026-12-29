@@ -4,7 +4,7 @@
  */
 
 public class Keyboard.LayoutPage.Page : Gtk.Box {
-    private const string MULTITASKING_VIEW_COMMAND = "dbus-send --session --dest=com.oculusdesktop.gala --print-reply /com/oculusdesktop/gala com.oculusdesktop.gala.PerformAction int32:1";
+    private const string MULTITASKING_VIEW_COMMAND = "dbus-send --session --dest=org.orbylis.gala --print-reply /org/orbylis/gala org.orbylis.gala.PerformAction int32:1";
 
     private AdvancedSettingsPanel? [] panels;
     private Display display;
@@ -79,7 +79,7 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             overlay_key_combo
         );
 
-        string? cheatsheet_path = Environment.find_program_in_path ("com.oculusdesktop.shortcut-overlay");
+        string? cheatsheet_path = Environment.find_program_in_path ("org.orbylis.shortcut-overlay");
         if (cheatsheet_path != null) {
             overlay_key_combo.append_text (_("Shortcut Overlay"));
         }
@@ -191,7 +191,7 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             show_panel_for_active_layout ();
         });
 
-        var gala_behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        var gala_behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
 
         var overlay_string = gala_behavior_settings.get_string ("overlay-action");
 
@@ -199,13 +199,13 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             case "":
                 overlay_key_combo.active = 0;
                 break;
-            case "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher":
+            case "org.orbylis.panel --toggle-indicator=app-launcher":
                 overlay_key_combo.active = 1;
                 break;
             case MULTITASKING_VIEW_COMMAND:
                 overlay_key_combo.active = 2;
                 break;
-            case "com.oculusdesktop.shortcut-overlay":
+            case "org.orbylis.shortcut-overlay":
                 overlay_key_combo.active = 3;
                 break;
         }
@@ -216,11 +216,11 @@ public class Keyboard.LayoutPage.Page : Gtk.Box {
             if (combo_active == 0) {
                 gala_behavior_settings.set_string ("overlay-action", "");
             } else if (combo_active == 1) {
-                gala_behavior_settings.set_string ("overlay-action", "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher");
+                gala_behavior_settings.set_string ("overlay-action", "org.orbylis.panel --toggle-indicator=app-launcher");
             } else if (combo_active == 2) {
                 gala_behavior_settings.set_string ("overlay-action", MULTITASKING_VIEW_COMMAND);
             } else if (combo_active == 3) {
-                gala_behavior_settings.set_string ("overlay-action", "com.oculusdesktop.shortcut-overlay");
+                gala_behavior_settings.set_string ("overlay-action", "org.orbylis.shortcut-overlay");
             }
         });
     }

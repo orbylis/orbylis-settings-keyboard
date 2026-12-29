@@ -43,7 +43,7 @@ class Keyboard.Shortcuts.CustomShortcutListBox : Gtk.Box {
         append (list_box);
         append (actionbar);
 
-        settings = new GLib.Settings ("io.elementary.settings-daemon.applications");
+        settings = new GLib.Settings ("org.orbylis.settings-daemon.applications");
         preferred_languages = Intl.get_language_names ();
 
         load_and_display_custom_shortcuts ();

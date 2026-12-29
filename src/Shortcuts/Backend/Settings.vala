@@ -40,11 +40,11 @@ namespace Keyboard.Shortcuts {
             schema_names = {
                 "org.gnome.desktop.wm.keybindings",
                 "org.gnome.mutter.keybindings",
-                "io.elementary.desktop.wm.keybindings",
+                "org.orbylis.desktop.wm.keybindings",
                 "org.gnome.settings-daemon.plugins.media-keys",
-                "io.elementary.desktop.wingpanel.sound",
+                "org.orbylis.desktop.wingpanel.sound",
                 "org.freedesktop.ibus.panel.emoji",
-                "io.elementary.dock.keybindings"
+                "org.orbylis.dock.keybindings"
             };
 
             foreach (var name in schema_names) {

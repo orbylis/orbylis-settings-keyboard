@@ -20,7 +20,7 @@
   <schema id="org.gnome.mutter.keybindings" path="/org/gnome/mutter/keybindings/">
     <key name="toggle-tiled-left" type="as"><default>['&lt;Super&gt;Left']</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wm.keybindings" path="/io/elementary/desktop/wm/keybindings/">
+  <schema id="org.orbylis.desktop.wm.keybindings" path="/org/orbylis/desktop/wm/keybindings/">
     <key name="switch-input-source" type="as"><default>['&lt;Alt&gt;space']</default></key>
     <key name="terminal" type="as"><default>['&lt;Super&gt;t']</default></key>
     <key name="switch-to-workspace-end" type="as"><default>['&lt;Super&gt;End']</default></key>
@@ -34,19 +34,19 @@
     <key name="www" type="as"><default>['&lt;Super&gt;b']</default></key>
     <key name="home" type="as"><default>[]</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wingpanel.sound" path="/io/elementary/desktop/wingpanel/sound/">
+  <schema id="org.orbylis.desktop.wingpanel.sound" path="/org/orbylis/desktop/wingpanel/sound/">
     <key name="volume-up" type="as"><default>['XF86AudioRaiseVolume']</default></key>
   </schema>
   <schema id="org.freedesktop.ibus.panel.emoji" path="/org/freedesktop/ibus/panel/emoji/">
     <key name="hotkey" type="as"><default>['&lt;Control&gt;period']</default></key>
   </schema>
-  <schema id="io.elementary.dock.keybindings" path="/io/elementary/dock/keybindings/">
+  <schema id="org.orbylis.dock.keybindings" path="/org/orbylis/dock/keybindings/">
     <key name="launch-dock-1" type="s"><default>'&lt;Super&gt;1'</default></key>
   </schema>
-  <schema id="io.elementary.settings-daemon.applications" path="/io/elementary/settings-daemon/applications/">
+  <schema id="org.orbylis.settings-daemon.applications" path="/org/orbylis/settings-daemon/applications/">
     <key name="application-shortcuts" type="a(isa{sv}as)"><default>[]</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wm.behavior" path="/io/elementary/desktop/wm/behavior/">
+  <schema id="org.orbylis.desktop.wm.behavior" path="/org/orbylis/desktop/wm/behavior/">
     <key name="overlay-action" type="s"><default>''</default></key>
   </schema>
   <schema id="org.gnome.desktop.a11y.applications" path="/org/gnome/desktop/a11y/applications/">

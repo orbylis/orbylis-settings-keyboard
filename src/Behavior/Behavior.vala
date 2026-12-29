@@ -20,7 +20,7 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
         onscreen_keyboard_grid.attach (onscreen_keyboard_switch, 1, 0, 1, 2);
 
         var scale_provider = new Gtk.CssProvider ();
-        scale_provider.load_from_resource ("/com/oculusdesktop/settings/keyboard/Behavior.css");
+        scale_provider.load_from_resource ("/org/orbylis/settings/keyboard/Behavior.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
@@ -232,7 +232,7 @@ public class Keyboard.Behaviour.Page : Gtk.Box {
         box.append (slowkeys_grid);
         box.append (events_box);
         // What the connected keyboards can do beyond this, and adding devices to their receiver
-        box.append (new OculusDevices.SettingsBox.keyboard ());
+        box.append (new OrbylisDevices.SettingsBox.keyboard ());
         box.append (entry_test);
 
         var clamp = new Adw.Clamp () {
