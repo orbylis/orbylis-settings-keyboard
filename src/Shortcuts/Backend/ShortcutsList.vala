@@ -164,6 +164,8 @@ namespace Keyboard.Shortcuts {
             if (ai_schemas == null || ai_schemas.lookup ("org.orbylis.ai", true) == null
                 || new GLib.Settings ("org.orbylis.ai").get_boolean ("enabled")) {
                 add_action (SectionID.APPS, Schema.GALA, _("AI Agent"), "ai-agent");
+                add_action (SectionID.APPS, Schema.GALA, _("Orby"), "orby");
+                add_action (SectionID.APPS, Schema.GALA, _("Talk to Orby (hold)"), "orby-talk");
             }
             add_action (SectionID.APPS, Schema.MEDIA, _("Internet Browser"), "www");
             add_action (SectionID.APPS, Schema.DOCK, _("Launch first dock item"), "launch-dock-1");
